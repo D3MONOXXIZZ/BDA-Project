@@ -1,0 +1,61 @@
+services:
+  spark-master:
+    image: apache/spark:3.5.3-python3
+    container_name: bda-spark-master
+    hostname: spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ./:/opt/project
+    working_dir: /opt/project
+    environment:
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      - SPARK_MASTER_WEBUI_PORT=8080
+      - PYSPARK_PYTHON=python3
+      - PYSPARK_DRIVER_PYTHON=python3
+    mem_limit: 2g
+
+  spark-worker-1:
+    image: apache/spark:3.5.3-python3
+    container_name: bda-spark-worker-1
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 2 --memory 3g --webui-port 8081
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./:/opt/project
+    working_dir: /opt/project
+    environment:
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=3g
+      - PYSPARK_PYTHON=python3
+    mem_limit: 3584m
+
+  spark-worker-2:
+    image: apache/spark:3.5.3-python3
+    container_name: bda-spark-worker-2
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 2 --memory 3g --webui-port 8082
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./:/opt/project
+    working_dir: /opt/project
+    environment:
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=3g
+      - PYSPARK_PYTHON=python3
+    mem_limit: 3584m

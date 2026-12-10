@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data layers (raw and silver are reproducible via scripts/download_data.py and Spark)
+data/raw/
+data/processed/
+
+# Spark & Java artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
