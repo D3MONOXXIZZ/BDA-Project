@@ -89,6 +89,17 @@ def download_file(
             raise IOError(
                 f"Incomplete download: {tmp.stat().st_size} / {total} bytes"
             )
+        except requests.HTTPError as exc:
+            if exc.response is not None and 400 <= exc.response.status_code < 500:
+                raise
+            wait = min(2**attempt, 20)
+            print(
+                f"[retry {attempt}/{max_retries}] {dest.name} HTTP error "
+                f"({exc}): retrying in {wait}s..."
+            )
+            if attempt == max_retries:
+                raise
+            time.sleep(wait)
         except Exception as exc:
             wait = min(2**attempt, 20)
             print(

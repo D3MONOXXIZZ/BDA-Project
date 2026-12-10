@@ -1,0 +1,77 @@
+[
+  {
+    "column_name": "VendorID",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "tpep_pickup_datetime",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "tpep_dropoff_datetime",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "passenger_count",
+    "null_count": 1975985,
+    "null_pct": 9.7186
+  },
+  {
+    "column_name": "trip_distance",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "RatecodeID",
+    "null_count": 1975985,
+    "null_pct": 9.7186
+  },
+  {
+    "column_name": "store_and_fwd_flag",
+    "null_count": 1975985,
+    "null_pct": 9.7186
+  },
+  {
+    "column_name": "PULocationID",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "DOLocationID",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "payment_type",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "fare_amount",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "tip_amount",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "total_amount",
+    "null_count": 0,
+    "null_pct": 0.0
+  },
+  {
+    "column_name": "congestion_surcharge",
+    "null_count": 1975985,
+    "null_pct": 9.7186
+  },
+  {
+    "column_name": "Airport_fee",
+    "null_count": 1975985,
+    "null_pct": 9.7186
+  }
+]

@@ -21,11 +21,11 @@ STUDY_END = "2024-07-01 00:00:00"
 TLC_BASE_URL = "https://d37ci6vzurychx.cloudfront.net/trip-data"
 ZONE_LOOKUP_URL = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
 ZONE_GEOJSON_URL = (
-    "https://raw.githubusercontent.com/mapbox/mapboxgl-jupyter/master/examples/data/nyc_taxi_zones.geojson"
+    "https://data.cityofnewyork.us/resource/8meu-9t5y.geojson?$limit=300"
 )
 # Fallback NYC Open Data GeoJSON (official TLC Taxi Zones)
 ZONE_GEOJSON_FALLBACK_URL = (
-    "https://data.cityofnewyork.us/api/geospatial/d3c5-ddgc?method=export&format=GeoJSON"
+    "https://data.cityofnewyork.us/api/views/755u-8jsi/rows.geojson"
 )
 
 # Domain validity rules (see GLOSSARY.md: Valid Trip vs. Rejected Record)

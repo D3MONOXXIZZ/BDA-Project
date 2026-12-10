@@ -131,7 +131,7 @@ def preprocess_dataframe(
     df["pickup_month"] = df["tpep_pickup_datetime"].dt.month
     df["pickup_date"] = df["tpep_pickup_datetime"].dt.date
     df["pickup_hour"] = df["tpep_pickup_datetime"].dt.hour
-    df["pickup_dow_pandas"] = df["tpep_pickup_datetime"].dt.dayofweek
+    df["pickup_dow_pandas"] = df["tpep_pickup_datetime"].dt.day_of_week
     df["is_peak_window"] = df["pickup_dow_pandas"].isin(PANDAS_WEEKDAYS) & df["pickup_hour"].isin(
         PEAK_HOURS
     )

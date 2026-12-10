@@ -172,7 +172,7 @@ def main() -> None:
                     fz.groupby(["PULocationID", "pickup_borough", "pickup_zone"], as_index=False)
                     .agg(valid_trips=("valid_trips", "sum"), gross_charge_sum=("gross_charge_sum", "sum"))
                 )
-                fig_map = px.choropleth_mapbox(
+                fig_map = px.choropleth_map(
                     z_agg,
                     geojson=geojson,
                     locations="PULocationID",
@@ -180,14 +180,14 @@ def main() -> None:
                     hover_name="pickup_zone",
                     hover_data={"pickup_borough": True, "valid_trips": ":,", "gross_charge_sum": ":$,.0f"},
                     color_continuous_scale="YlOrRd",
-                    mapbox_style="carto-positron",
+                    map_style="carto-positron",
                     zoom=9.6,
                     center={"lat": 40.7306, "lon": -73.9352},
                     opacity=0.72,
                     height=460,
                 )
                 fig_map.update_layout(margin=dict(l=0, r=0, t=10, b=0))
-                st.plotly_chart(fig_map, use_container_width=True)
+                st.plotly_chart(fig_map, width="stretch")
             else:
                 st.info("Zone GeoJSON or zone_summary.parquet not found.")
 
@@ -207,7 +207,7 @@ def main() -> None:
                     height=460,
                 )
                 fig_h.update_layout(margin=dict(l=0, r=0, t=10, b=0))
-                st.plotly_chart(fig_h, use_container_width=True)
+                st.plotly_chart(fig_h, width="stretch")
 
         daily_df = load_parquet("daily_trends")
         if daily_df is not None:
@@ -224,7 +224,7 @@ def main() -> None:
                 height=300,
             )
             fig_d.update_layout(margin=dict(l=0, r=0, t=10, b=0))
-            st.plotly_chart(fig_d, use_container_width=True)
+            st.plotly_chart(fig_d, width="stretch")
 
     # -------------------------------------------------------------------------
     # TAB 2: FARE, TIP & STATISTICAL ANALYTICS
@@ -247,7 +247,7 @@ def main() -> None:
                 labels={"gross_charge_sum": "Gross Charge ($)", "pickup_borough": "Borough"},
                 height=380,
             )
-            st.plotly_chart(fig_b, use_container_width=True)
+            st.plotly_chart(fig_b, width="stretch")
 
         with col_z:
             st.subheader("Top 12 Pickup Taxi Zones by Gross Charge")
@@ -270,7 +270,7 @@ def main() -> None:
                     labels={"gross_charge_sum": "Gross Charge ($)", "pickup_zone": "Taxi Zone"},
                     height=380,
                 )
-                st.plotly_chart(fig_tz, use_container_width=True)
+                st.plotly_chart(fig_tz, width="stretch")
 
         st.divider()
         sample_df = load_parquet("stratified_sample")
@@ -291,7 +291,7 @@ def main() -> None:
                     labels={"fare_amount": "Metered Fare ($)"},
                     height=340,
                 )
-                st.plotly_chart(fig_f, use_container_width=True)
+                st.plotly_chart(fig_f, width="stretch")
             with d2:
                 st.subheader("Credit Card Tip Rate: Peak vs. Off-Peak")
                 cc = fs.dropna(subset=["credit_card_tip_rate"])
@@ -305,7 +305,7 @@ def main() -> None:
                     labels={"tip_pct": "Credit Card Tip Rate (%)"},
                     height=340,
                 )
-                st.plotly_chart(fig_tip, use_container_width=True)
+                st.plotly_chart(fig_tip, width="stretch")
 
         st.divider()
         stats_json = load_json("statistical_analysis.json")
@@ -323,7 +323,7 @@ def main() -> None:
                     zmax=1,
                     height=430,
                 )
-                st.plotly_chart(fig_c, use_container_width=True)
+                st.plotly_chart(fig_c, width="stretch")
 
             with s_col2:
                 st.subheader("Inferential Hypothesis Tests (NumPy / SciPy)")
@@ -345,10 +345,10 @@ def main() -> None:
                     f"ANOVA F = `{t2['anova_f']:,.2f}`, ε² = `{t2['epsilon_squared']:.5f}`\n"
                     f"- Decision (α = 0.05): **{'Reject H₀' if t2['reject_null_at_0_05'] else 'Fail to Reject H₀'}**"
                 )
-                st.dataframe(pd.DataFrame(t2["borough_summary"]), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(t2["borough_summary"]), width="stretch", hide_index=True)
 
             with st.expander("Full Descriptive Statistics Table (Stratified Sample)"):
-                st.dataframe(pd.DataFrame(stats_json["descriptive_stats"]), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(stats_json["descriptive_stats"]), width="stretch", hide_index=True)
 
     # -------------------------------------------------------------------------
     # TAB 3: DATA QUALITY & PREPROCESSING
@@ -380,7 +380,7 @@ def main() -> None:
                     )
                 )
                 fig_fun.update_layout(height=420, margin=dict(l=0, r=0, t=20, b=0))
-                st.plotly_chart(fig_fun, use_container_width=True)
+                st.plotly_chart(fig_fun, width="stretch")
 
             with c_right:
                 st.subheader("Rejected Records by Validity Rule")
@@ -395,7 +395,7 @@ def main() -> None:
                     labels={"records_dropped": "Rejected Records", "stage": "Rule"},
                     height=420,
                 )
-                st.plotly_chart(fig_dr, use_container_width=True)
+                st.plotly_chart(fig_dr, width="stretch")
 
         if miss_json:
             st.divider()
@@ -411,9 +411,9 @@ def main() -> None:
                     labels={"column_name": "Column", "null_pct": "Null Rate (%)"},
                     height=340,
                 )
-                st.plotly_chart(fig_m, use_container_width=True)
+                st.plotly_chart(fig_m, width="stretch")
             with mc2:
-                st.dataframe(mdf, use_container_width=True, hide_index=True)
+                st.dataframe(mdf, width="stretch", hide_index=True)
 
     # -------------------------------------------------------------------------
     # TAB 4: PERFORMANCE EVALUATION (PANDAS VS. SPARK)
@@ -449,7 +449,7 @@ def main() -> None:
                 },
                 height=420,
             )
-            st.plotly_chart(fig_scale, use_container_width=True)
+            st.plotly_chart(fig_scale, width="stretch")
 
             # Speedup Factor & Peak Memory
             piv_med = bench_df.pivot_table(index=["rows_m", "workload_label"], columns="engine", values="median_sec").reset_index()
@@ -472,7 +472,7 @@ def main() -> None:
                         height=370,
                     )
                     fig_sp.add_hline(y=1.0, line_dash="dash", line_color="gray", annotation_text="1.0× Parity")
-                    st.plotly_chart(fig_sp, use_container_width=True)
+                    st.plotly_chart(fig_sp, width="stretch")
                 else:
                     st.info("Run both Pandas and Spark benchmarks to view speedup factor.")
 
@@ -487,12 +487,12 @@ def main() -> None:
                     labels={"rows_m": "Dataset Size (Million Rows)", "peak_mem_mb": "Peak Memory (MB)"},
                     height=370,
                 )
-                st.plotly_chart(fig_mem, use_container_width=True)
+                st.plotly_chart(fig_mem, width="stretch")
 
             with st.expander("Raw Benchmark Run Results"):
                 st.dataframe(
                     bench_df[["engine", "workload_label", "rows", "median_sec", "min_sec", "max_sec", "peak_mem_mb", "output_rows"]],
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 

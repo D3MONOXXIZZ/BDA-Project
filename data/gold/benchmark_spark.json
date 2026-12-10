@@ -1,0 +1,182 @@
+[
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 1000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      13.1053,
+      10.4691,
+      7.1055
+    ],
+    "median_sec": 10.4691,
+    "min_sec": 7.1055,
+    "max_sec": 13.1053,
+    "peak_mem_mb": 123.4,
+    "output_rows": 969614
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 1000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      4.7035,
+      3.8245,
+      2.2304
+    ],
+    "median_sec": 3.8245,
+    "min_sec": 2.2304,
+    "max_sec": 4.7035,
+    "peak_mem_mb": 111.8,
+    "output_rows": 4411
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 1000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      2.2658,
+      1.5207,
+      1.2142
+    ],
+    "median_sec": 1.5207,
+    "min_sec": 1.2142,
+    "max_sec": 2.2658,
+    "peak_mem_mb": 142.3,
+    "output_rows": 1705
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 5000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      19.3545,
+      17.8825,
+      27.3025
+    ],
+    "median_sec": 19.3545,
+    "min_sec": 17.8825,
+    "max_sec": 27.3025,
+    "peak_mem_mb": 134.3,
+    "output_rows": 4836553
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 5000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      5.7146,
+      5.2448,
+      4.7542
+    ],
+    "median_sec": 5.2448,
+    "min_sec": 4.7542,
+    "max_sec": 5.7146,
+    "peak_mem_mb": 153.5,
+    "output_rows": 5433
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 5000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      1.8761,
+      1.8171,
+      1.7635
+    ],
+    "median_sec": 1.8171,
+    "min_sec": 1.7635,
+    "max_sec": 1.8761,
+    "peak_mem_mb": 141.0,
+    "output_rows": 7581
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 10000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      35.6209,
+      61.9419,
+      55.108
+    ],
+    "median_sec": 55.108,
+    "min_sec": 35.6209,
+    "max_sec": 61.9419,
+    "peak_mem_mb": 153.2,
+    "output_rows": 9609888
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 10000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      7.6983,
+      7.8223,
+      8.1014
+    ],
+    "median_sec": 7.8223,
+    "min_sec": 7.6983,
+    "max_sec": 8.1014,
+    "peak_mem_mb": 170.7,
+    "output_rows": 5753
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 10000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      2.0902,
+      2.0739,
+      1.9446
+    ],
+    "median_sec": 2.0739,
+    "min_sec": 1.9446,
+    "max_sec": 2.0902,
+    "peak_mem_mb": 141.4,
+    "output_rows": 13988
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 20000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      124.0958,
+      192.0098,
+      163.6375
+    ],
+    "median_sec": 163.6375,
+    "min_sec": 124.0958,
+    "max_sec": 192.0098,
+    "peak_mem_mb": 130.9,
+    "output_rows": 19284993
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 20000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      16.5099,
+      17.1762,
+      29.048
+    ],
+    "median_sec": 17.1762,
+    "min_sec": 16.5099,
+    "max_sec": 29.048,
+    "peak_mem_mb": 161.1,
+    "output_rows": 5937
+  },
+  {
+    "engine": "PySpark (Docker 1M+2W)",
+    "rows": 20000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      4.0838,
+      3.3334,
+      3.2474
+    ],
+    "median_sec": 3.3334,
+    "min_sec": 3.2474,
+    "max_sec": 4.0838,
+    "peak_mem_mb": 230.6,
+    "output_rows": 27202
+  }
+]

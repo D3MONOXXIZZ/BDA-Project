@@ -1,0 +1,278 @@
+{
+  "sample_rows": 499856,
+  "descriptive_stats": [
+    {
+      "feature": "trip_distance",
+      "count": 499856,
+      "mean": 3.3641,
+      "std": 4.3237,
+      "min": 0.01,
+      "q25": 1.07,
+      "median": 1.8,
+      "q75": 3.35,
+      "p95": 13.66,
+      "p99": 19.9,
+      "max": 81.03,
+      "skewness": 2.9513,
+      "kurtosis": 11.698
+    },
+    {
+      "feature": "duration_min",
+      "count": 499856,
+      "mean": 16.3434,
+      "std": 13.1909,
+      "min": 1.0,
+      "q25": 7.8167,
+      "median": 12.7,
+      "q75": 20.3667,
+      "p95": 42.05,
+      "p99": 67.6167,
+      "max": 179.0333,
+      "skewness": 2.4674,
+      "kurtosis": 9.7561
+    },
+    {
+      "feature": "avg_speed_mph",
+      "count": 499856,
+      "mean": 11.0426,
+      "std": 6.2908,
+      "min": 0.014,
+      "q25": 7.0877,
+      "median": 9.4532,
+      "q75": 12.886,
+      "p95": 24.1396,
+      "p99": 34.6752,
+      "max": 76.8393,
+      "skewness": 1.9621,
+      "kurtosis": 5.293
+    },
+    {
+      "feature": "fare_amount",
+      "count": 499856,
+      "mean": 19.2708,
+      "std": 17.0508,
+      "min": 0.01,
+      "q25": 9.3,
+      "median": 13.5,
+      "q75": 21.9,
+      "p95": 60.0,
+      "p99": 73.0,
+      "max": 480.0,
+      "skewness": 3.3147,
+      "kurtosis": 25.331
+    },
+    {
+      "feature": "tip_amount",
+      "count": 499856,
+      "mean": 3.3354,
+      "std": 3.9387,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 2.69,
+      "q75": 4.2,
+      "p95": 11.41,
+      "p99": 17.35,
+      "max": 422.7,
+      "skewness": 5.7355,
+      "kurtosis": 297.9344
+    },
+    {
+      "feature": "total_amount",
+      "count": 499856,
+      "mean": 28.0538,
+      "std": 21.6432,
+      "min": 1.01,
+      "q25": 15.96,
+      "median": 21.0,
+      "q75": 29.9,
+      "p95": 80.7425,
+      "p99": 103.34,
+      "max": 496.8,
+      "skewness": 3.0965,
+      "kurtosis": 18.3343
+    },
+    {
+      "feature": "fare_per_mile",
+      "count": 499856,
+      "mean": 8.5315,
+      "std": 36.8579,
+      "min": 0.001,
+      "q25": 5.7619,
+      "median": 7.2656,
+      "q75": 9.25,
+      "p95": 14.1071,
+      "p99": 21.7333,
+      "max": 8500.0,
+      "skewness": 127.4043,
+      "kurtosis": 20844.5268
+    },
+    {
+      "feature": "credit_card_tip_rate",
+      "count": 380933,
+      "mean": 0.2483,
+      "std": 0.1084,
+      "min": 0.0,
+      "q25": 0.2013,
+      "median": 0.2593,
+      "q75": 0.3067,
+      "p95": 0.4019,
+      "p99": 0.5172,
+      "max": 1.0,
+      "skewness": -0.0246,
+      "kurtosis": 2.142
+    }
+  ],
+  "correlation_matrix": {
+    "features": [
+      "trip_distance",
+      "duration_min",
+      "avg_speed_mph",
+      "fare_amount",
+      "tip_amount",
+      "total_amount",
+      "congestion_surcharge",
+      "Airport_fee"
+    ],
+    "values": [
+      [
+        1.0,
+        0.7924,
+        0.7076,
+        0.9437,
+        0.5758,
+        0.9336,
+        -0.2287,
+        0.6563
+      ],
+      [
+        0.7924,
+        1.0,
+        0.2575,
+        0.8325,
+        0.4824,
+        0.8049,
+        -0.182,
+        0.4575
+      ],
+      [
+        0.7076,
+        0.2575,
+        1.0,
+        0.5916,
+        0.3789,
+        0.6018,
+        -0.2302,
+        0.5472
+      ],
+      [
+        0.9437,
+        0.8325,
+        0.5916,
+        1.0,
+        0.5891,
+        0.9767,
+        -0.2431,
+        0.5975
+      ],
+      [
+        0.5758,
+        0.4824,
+        0.3789,
+        0.5891,
+        1.0,
+        0.7212,
+        0.091,
+        0.433
+      ],
+      [
+        0.9336,
+        0.8049,
+        0.6018,
+        0.9767,
+        0.7212,
+        1.0,
+        -0.1632,
+        0.6364
+      ],
+      [
+        -0.2287,
+        -0.182,
+        -0.2302,
+        -0.2431,
+        0.091,
+        -0.1632,
+        1.0,
+        -0.2062
+      ],
+      [
+        0.6563,
+        0.4575,
+        0.5472,
+        0.5975,
+        0.433,
+        0.6364,
+        -0.2062,
+        1.0
+      ]
+    ]
+  },
+  "hypothesis_tests": {
+    "tip_rate_peak_vs_offpeak": {
+      "name": "Credit Card Tip Rate: Peak Window vs. Off-Peak Window",
+      "null_hypothesis": "Credit Card Tip Rate distributions are identical across Peak and Off-Peak Windows.",
+      "peak_n": 112592,
+      "offpeak_n": 268341,
+      "peak_mean": 0.26041,
+      "offpeak_mean": 0.24318,
+      "peak_median": 0.27018,
+      "offpeak_median": 0.25634,
+      "mann_whitney_u": 16712996663.5,
+      "mann_whitney_p": 0.0,
+      "welch_t": 43.364,
+      "welch_p": 0.0,
+      "rank_biserial_r": -0.10634,
+      "cohens_d": 0.1595,
+      "reject_null_at_0_05": true
+    },
+    "fare_per_mile_by_borough": {
+      "name": "Metered Fare per Mile across NYC Boroughs",
+      "null_hypothesis": "Metered Fare per Mile distributions are identical across all NYC Boroughs.",
+      "borough_summary": [
+        {
+          "borough": "Manhattan",
+          "n": 447295,
+          "mean": 8.33,
+          "median": 7.576,
+          "iqr": 3.3
+        },
+        {
+          "borough": "Brooklyn",
+          "n": 5891,
+          "mean": 6.874,
+          "median": 5.781,
+          "iqr": 3.057
+        },
+        {
+          "borough": "Bronx",
+          "n": 1263,
+          "mean": 6.587,
+          "median": 4.577,
+          "iqr": 2.985
+        },
+        {
+          "borough": "Queens",
+          "n": 43357,
+          "mean": 4.579,
+          "median": 4.142,
+          "iqr": 0.703
+        }
+      ],
+      "kruskal_wallis_h": 93112.09,
+      "kruskal_wallis_p": 0.0,
+      "anova_f": 12666.35,
+      "anova_p": 0.0,
+      "epsilon_squared": 0.18704,
+      "reject_null_at_0_05": true
+    }
+  }
+}

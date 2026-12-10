@@ -1,0 +1,50 @@
+[
+  {
+    "step_order": 0,
+    "stage": "Raw records ingested",
+    "records_dropped": 0,
+    "records_remaining": 20332093
+  },
+  {
+    "step_order": 1,
+    "stage": "Out-of-window timestamps",
+    "records_dropped": 6216,
+    "records_remaining": 20325877
+  },
+  {
+    "step_order": 2,
+    "stage": "Invalid fare or gross charge",
+    "records_dropped": 323824,
+    "records_remaining": 20002053
+  },
+  {
+    "step_order": 3,
+    "stage": "Invalid trip distance",
+    "records_dropped": 333530,
+    "records_remaining": 19668523
+  },
+  {
+    "step_order": 4,
+    "stage": "Invalid trip duration",
+    "records_dropped": 70249,
+    "records_remaining": 19598274
+  },
+  {
+    "step_order": 5,
+    "stage": "Impossible average speed (>80 mph)",
+    "records_dropped": 627,
+    "records_remaining": 19597647
+  },
+  {
+    "step_order": 6,
+    "stage": "Duplicate records removed",
+    "records_dropped": 1,
+    "records_remaining": 19597646
+  },
+  {
+    "step_order": 7,
+    "stage": "Valid Trips retained",
+    "records_dropped": 0,
+    "records_remaining": 19597646
+  }
+]

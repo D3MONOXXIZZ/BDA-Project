@@ -1,0 +1,182 @@
+[
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 1000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      2.8372,
+      2.5192,
+      2.6445
+    ],
+    "median_sec": 2.6445,
+    "min_sec": 2.5192,
+    "max_sec": 2.8372,
+    "peak_mem_mb": 787.6,
+    "output_rows": 969614
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 1000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      1.8385,
+      1.6219,
+      1.6679
+    ],
+    "median_sec": 1.6679,
+    "min_sec": 1.6219,
+    "max_sec": 1.8385,
+    "peak_mem_mb": 382.3,
+    "output_rows": 4411
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 1000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      0.7642,
+      0.721,
+      0.6927
+    ],
+    "median_sec": 0.721,
+    "min_sec": 0.6927,
+    "max_sec": 0.7642,
+    "peak_mem_mb": 328.3,
+    "output_rows": 1493
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 5000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      14.8353,
+      14.4853,
+      13.8974
+    ],
+    "median_sec": 14.4853,
+    "min_sec": 13.8974,
+    "max_sec": 14.8353,
+    "peak_mem_mb": 3046.0,
+    "output_rows": 4836553
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 5000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      4.6379,
+      4.8348,
+      4.7185
+    ],
+    "median_sec": 4.7185,
+    "min_sec": 4.6379,
+    "max_sec": 4.8348,
+    "peak_mem_mb": 1225.3,
+    "output_rows": 5433
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 5000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      3.1583,
+      3.1459,
+      3.0284
+    ],
+    "median_sec": 3.1459,
+    "min_sec": 3.0284,
+    "max_sec": 3.1583,
+    "peak_mem_mb": 994.6,
+    "output_rows": 6608
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 10000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      30.5201,
+      30.6149,
+      29.0762
+    ],
+    "median_sec": 30.5201,
+    "min_sec": 29.0762,
+    "max_sec": 30.6149,
+    "peak_mem_mb": 5686.4,
+    "output_rows": 9609888
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 10000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      8.2392,
+      8.632,
+      8.312
+    ],
+    "median_sec": 8.312,
+    "min_sec": 8.2392,
+    "max_sec": 8.632,
+    "peak_mem_mb": 2138.8,
+    "output_rows": 5753
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 10000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      6.3016,
+      6.111,
+      6.0293
+    ],
+    "median_sec": 6.111,
+    "min_sec": 6.0293,
+    "max_sec": 6.3016,
+    "peak_mem_mb": 1833.3,
+    "output_rows": 12174
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 20000000,
+    "workload": "etl_cleaning",
+    "runs_sec": [
+      87.3243,
+      64.8773,
+      67.1822
+    ],
+    "median_sec": 67.1822,
+    "min_sec": 64.8773,
+    "max_sec": 87.3243,
+    "peak_mem_mb": 11122.1,
+    "output_rows": 19284993
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 20000000,
+    "workload": "join_aggregation",
+    "runs_sec": [
+      16.9062,
+      16.3097,
+      16.5958
+    ],
+    "median_sec": 16.5958,
+    "min_sec": 16.3097,
+    "max_sec": 16.9062,
+    "peak_mem_mb": 4445.8,
+    "output_rows": 5937
+  },
+  {
+    "engine": "Pandas (Single-Process)",
+    "rows": 20000000,
+    "workload": "window_ranking",
+    "runs_sec": [
+      12.6666,
+      12.3797,
+      12.5978
+    ],
+    "median_sec": 12.5978,
+    "min_sec": 12.3797,
+    "max_sec": 12.6666,
+    "peak_mem_mb": 3105.8,
+    "output_rows": 23627
+  }
+]
