@@ -1,6 +1,12 @@
-# NYC Yellow Taxi Big Data Analytics & Distributed Performance Study
+# When and Where Should an NYC Taxi Driver Work?
+### NYC Yellow Taxi Big Data Analytics & Distributed Performance Study (H1 2024)
 
-An end-to-end Big Data Analytics (BDA) pipeline analyzing **~20 million NYC Yellow Taxi trip records (Jan–Jun 2024)** enriched with official **NYC Taxi Zones**, comparing conventional single-process Python/Pandas against a multi-worker **Apache Spark (PySpark) Docker Compose cluster**, and surfacing insights through a **4-tab Streamlit + Plotly interactive dashboard**.
+**The Problem Statement:** Every shift, an NYC taxi driver has to choose between chasing busy Manhattan rush-hour crowds, working the airports (JFK / LaGuardia), or cruising outer boroughs. Analyzing **20.33 million raw trips (19.60M Valid Trips, \$549.94M Gross Charge)** across Jan–Jun 2024 reveals why **rush-hour Manhattan is a trap**:
+
+- **Where the fares are**: 89.5% of pickups happen in Manhattan (<1.5% across Brooklyn, Bronx, and Staten Island combined), while Queens earns **22.7% of all revenue (\$124.7M)** from just 8.7% of trips via JFK and LaGuardia airports.
+- **When traffic eats pay**: Afternoon Manhattan speeds drop from **18.8 mph (4 AM)** to **8.5 mph (3 PM)**, lowering active pay to **\$1.69/min** during rush hour vs. **\$1.73/min** off-peak. Meanwhile, **airport trips earn \$121.63/active hour** (+23% over street hails at \$99.07/hr), and rush hour only wins on tips (+1.39% median).
+- **Why raw data misleads**: 734,447 trips (3.61%) had impossible fares/distances/speeds, 1.98M rows (9.72%) dropped 5 vendor fields, and 13.5% cash rides logged \$0.00 tips.
+- **Why Spark matters**: At 20M rows, single-PC Pandas hits **11.12 GB RAM** (73% of host memory); our 2-worker Apache Spark cluster runs Window & Ranking **3.78× faster** (`3.33s` vs. `12.60s`) with bounded memory.
 
 ## Project Guidelines Coverage
 
@@ -9,9 +15,9 @@ An end-to-end Big Data Analytics (BDA) pipeline analyzing **~20 million NYC Yell
 | 1 | **Data Preprocessing** (cleaning, transformation, missing values, duplicates, outliers) | `src/spark_jobs/preprocess.py` & `src/conventional/preprocess_pandas.py` with full **Data Quality Audit** and **Missingness Audit** |
 | 2 | **Data Processing** (Apache Spark) | 1 Spark Master + 2 Spark Workers in `docker-compose.yml` (`apache/spark:3.5.3-python3`) |
 | 3 | **Data Analytics** (Python, NumPy, Pandas) | `src/conventional/analytics_stats.py` & `notebooks/eda_and_stats.ipynb` (descriptive stats, skewness/kurtosis, correlation matrix, Mann-Whitney U, Kruskal-Wallis) |
-| 4 | **Data Visualization** (min 4 charts) | 6 publication-quality static figures (`docs/figures/`) + interactive NYC Taxi Zone Choropleth Map and Plotly charts |
+| 4 | **Data Visualization** (min 4 charts) | 7 publication-quality static figures (`docs/figures/`) + 3D WebGL PyDeck NYC Zone map and interactive Apache ECharts graphs |
 | 5 | **Performance Evaluation** (conventional vs. distributed) | `benchmark_pandas.py` vs. `benchmark_spark.py` across 1M, 5M, 10M, and 20M rows × 3 workloads × 3 runs each (wall-clock time & peak memory) |
-| 6 | **Interactive Dashboard** | 4-tab Streamlit + Plotly dashboard (`app/dashboard.py`) serving pre-aggregated Gold tables |
+| 6 | **Interactive Dashboard** | 4-chapter story-driven Streamlit dashboard (`app/dashboard.py`) using PyDeck 3D + Apache ECharts serving pre-aggregated Gold tables |
 | 7 | **Documentation** | `docs/report.md`, `GLOSSARY.md`, `docs/adr/`, committed dataset sample (`data/sample/`), and Git repository |
 
 ## Architecture (Medallion Lakehouse)

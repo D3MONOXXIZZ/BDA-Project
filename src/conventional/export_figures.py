@@ -215,6 +215,63 @@ def plot_performance_evaluation() -> None:
     save_fig(fig, "06_performance_evaluation.png")
 
 
+def plot_traffic_vs_demand() -> None:
+    stats_data = json.loads((GOLD_DIR / "statistical_analysis.json").read_text(encoding="utf-8"))
+    hourly = pd.DataFrame(stats_data["story_insights"]["manhattan_hourly_speed_demand"])
+
+    fig, ax1 = plt.subplots(figsize=(11.5, 4.8))
+    ax1.axvspan(13, 18, color="#f59e0b", alpha=0.14, label="Afternoon Gridlock (1–6 PM)")
+    bars = ax1.bar(
+        hourly["hour"],
+        hourly["valid_trips"] / 1e6,
+        color="#d97706",
+        alpha=0.55,
+        width=0.72,
+        label="Valid Trips (Millions)",
+    )
+    ax1.set_xlabel("Hour of Day (0–23)")
+    ax1.set_ylabel("Manhattan Valid Trips (Millions)", color="#9a3412", fontweight="bold")
+    ax1.tick_params(axis="y", labelcolor="#9a3412")
+    ax1.set_xticks(range(0, 24))
+
+    ax2 = ax1.twinx()
+    ax2.plot(
+        hourly["hour"],
+        hourly["avg_speed_mph"],
+        color="#1d4ed8",
+        marker="o",
+        linewidth=2.6,
+        markersize=5.5,
+        label="Average Speed (mph)",
+    )
+    ax2.set_ylabel("Average Speed (mph)", color="#1d4ed8", fontweight="bold")
+    ax2.tick_params(axis="y", labelcolor="#1d4ed8")
+    ax2.set_ylim(5, 21)
+    ax2.grid(False)
+
+    min_row = hourly.loc[hourly["avg_speed_mph"].idxmin()]
+    ax2.annotate(
+        f"Slowest: {min_row['avg_speed_mph']:.1f} mph ({int(min_row['hour'])}:00)",
+        xy=(min_row["hour"], min_row["avg_speed_mph"]),
+        xytext=(min_row["hour"] - 4.8, min_row["avg_speed_mph"] - 2.3),
+        arrowprops=dict(arrowstyle="->", color="#1d4ed8", lw=1.3),
+        fontsize=9.5,
+        fontweight="bold",
+        color="#1d4ed8",
+    )
+
+    lines1, labels1 = ax1.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+    ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left", frameon=True, fontsize=9)
+    ax1.set_title(
+        "The Rush-Hour Trap: Manhattan Cab Speeds Drop by Half Right as Demand Peaks",
+        fontweight="bold",
+        pad=12,
+    )
+    fig.tight_layout()
+    save_fig(fig, "07_traffic_vs_demand.png")
+
+
 def main() -> None:
     plot_data_quality_audit()
     plot_temporal_demand_heatmap()
@@ -222,6 +279,7 @@ def main() -> None:
     plot_fare_tip_distributions()
     plot_correlation_matrix()
     plot_performance_evaluation()
+    plot_traffic_vs_demand()
     print("[done] All static report figures exported to docs/figures/.")
 
 

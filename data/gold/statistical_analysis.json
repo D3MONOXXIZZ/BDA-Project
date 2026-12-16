@@ -274,5 +274,237 @@
       "epsilon_squared": 0.18704,
       "reject_null_at_0_05": true
     }
+  },
+  "story_insights": {
+    "manhattan_hourly_speed_demand": [
+      {
+        "hour": 0,
+        "valid_trips": 485283,
+        "avg_speed_mph": 12.09,
+        "avg_metered_fare": 15.34
+      },
+      {
+        "hour": 1,
+        "valid_trips": 332148,
+        "avg_speed_mph": 12.57,
+        "avg_metered_fare": 15.2
+      },
+      {
+        "hour": 2,
+        "valid_trips": 220945,
+        "avg_speed_mph": 13.15,
+        "avg_metered_fare": 15.63
+      },
+      {
+        "hour": 3,
+        "valid_trips": 143481,
+        "avg_speed_mph": 14.41,
+        "avg_metered_fare": 18.19
+      },
+      {
+        "hour": 4,
+        "valid_trips": 95938,
+        "avg_speed_mph": 17.35,
+        "avg_metered_fare": 23.29
+      },
+      {
+        "hour": 5,
+        "valid_trips": 94235,
+        "avg_speed_mph": 18.4,
+        "avg_metered_fare": 21.89
+      },
+      {
+        "hour": 6,
+        "valid_trips": 221943,
+        "avg_speed_mph": 15.33,
+        "avg_metered_fare": 17.46
+      },
+      {
+        "hour": 7,
+        "valid_trips": 476097,
+        "avg_speed_mph": 12.21,
+        "avg_metered_fare": 15.81
+      },
+      {
+        "hour": 8,
+        "valid_trips": 682141,
+        "avg_speed_mph": 10.22,
+        "avg_metered_fare": 15.65
+      },
+      {
+        "hour": 9,
+        "valid_trips": 745613,
+        "avg_speed_mph": 9.78,
+        "avg_metered_fare": 15.49
+      },
+      {
+        "hour": 10,
+        "valid_trips": 790097,
+        "avg_speed_mph": 9.45,
+        "avg_metered_fare": 15.62
+      },
+      {
+        "hour": 11,
+        "valid_trips": 869063,
+        "avg_speed_mph": 9.01,
+        "avg_metered_fare": 16.05
+      },
+      {
+        "hour": 12,
+        "valid_trips": 947741,
+        "avg_speed_mph": 8.87,
+        "avg_metered_fare": 16.23
+      },
+      {
+        "hour": 13,
+        "valid_trips": 972873,
+        "avg_speed_mph": 8.9,
+        "avg_metered_fare": 16.53
+      },
+      {
+        "hour": 14,
+        "valid_trips": 1033877,
+        "avg_speed_mph": 8.65,
+        "avg_metered_fare": 16.75
+      },
+      {
+        "hour": 15,
+        "valid_trips": 1061707,
+        "avg_speed_mph": 8.45,
+        "avg_metered_fare": 16.55
+      },
+      {
+        "hour": 16,
+        "valid_trips": 1075340,
+        "avg_speed_mph": 8.52,
+        "avg_metered_fare": 16.34
+      },
+      {
+        "hour": 17,
+        "valid_trips": 1214571,
+        "avg_speed_mph": 8.55,
+        "avg_metered_fare": 15.85
+      },
+      {
+        "hour": 18,
+        "valid_trips": 1285304,
+        "avg_speed_mph": 8.94,
+        "avg_metered_fare": 14.98
+      },
+      {
+        "hour": 19,
+        "valid_trips": 1108361,
+        "avg_speed_mph": 9.67,
+        "avg_metered_fare": 14.5
+      },
+      {
+        "hour": 20,
+        "valid_trips": 996346,
+        "avg_speed_mph": 10.41,
+        "avg_metered_fare": 14.54
+      },
+      {
+        "hour": 21,
+        "valid_trips": 1030997,
+        "avg_speed_mph": 10.83,
+        "avg_metered_fare": 14.86
+      },
+      {
+        "hour": 22,
+        "valid_trips": 950072,
+        "avg_speed_mph": 11.09,
+        "avg_metered_fare": 15.34
+      },
+      {
+        "hour": 23,
+        "valid_trips": 704397,
+        "avg_speed_mph": 11.55,
+        "avg_metered_fare": 15.49
+      }
+    ],
+    "airport_vs_street": [
+      {
+        "segment": "Airport Pickups (JFK / LGA)",
+        "sample_trips": 37659,
+        "avg_fare": 55.37,
+        "avg_total": 76.38,
+        "avg_distance_mi": 13.42,
+        "avg_duration_min": 37.68,
+        "avg_speed_mph": 23.08,
+        "rev_per_active_hour": 121.63
+      },
+      {
+        "segment": "Street Hails (Non-Airport)",
+        "sample_trips": 462197,
+        "avg_fare": 16.33,
+        "avg_total": 24.12,
+        "avg_distance_mi": 2.55,
+        "avg_duration_min": 14.6,
+        "avg_speed_mph": 10.06,
+        "rev_per_active_hour": 99.07
+      }
+    ],
+    "peak_vs_offpeak_pay": [
+      {
+        "window": "Peak Rush Hour",
+        "sample_trips": 144080,
+        "avg_speed_mph": 9.93,
+        "avg_duration_min": 16.84,
+        "avg_total": 28.45,
+        "rev_per_active_min": 1.689,
+        "rev_per_active_hour": 101.36
+      },
+      {
+        "window": "Off-Peak Hours",
+        "sample_trips": 355776,
+        "avg_speed_mph": 11.49,
+        "avg_duration_min": 16.14,
+        "avg_total": 27.89,
+        "rev_per_active_min": 1.728,
+        "rev_per_active_hour": 103.68
+      }
+    ],
+    "payment_breakdown": [
+      {
+        "payment_type": 1,
+        "label": "Credit Card (tips recorded)",
+        "sample_trips": 381391,
+        "share_pct": 76.3,
+        "avg_recorded_tip": 4.27,
+        "avg_total": 29.04
+      },
+      {
+        "payment_type": 2,
+        "label": "Cash (tips unrecorded: $0)",
+        "sample_trips": 67395,
+        "share_pct": 13.48,
+        "avg_recorded_tip": 0.0,
+        "avg_total": 24.52
+      },
+      {
+        "payment_type": 0,
+        "label": "Flex / Unknown",
+        "sample_trips": 45386,
+        "share_pct": 9.08,
+        "avg_recorded_tip": 0.82,
+        "avg_total": 25.29
+      },
+      {
+        "payment_type": 4,
+        "label": "Dispute",
+        "sample_trips": 3954,
+        "share_pct": 0.79,
+        "avg_recorded_tip": 0.01,
+        "avg_total": 26.75
+      },
+      {
+        "payment_type": 3,
+        "label": "No Charge",
+        "sample_trips": 1730,
+        "share_pct": 0.35,
+        "avg_recorded_tip": 0.0,
+        "avg_total": 23.52
+      }
+    ]
   }
 }

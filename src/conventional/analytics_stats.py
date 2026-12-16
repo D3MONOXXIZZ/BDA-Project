@@ -152,6 +152,95 @@ def test_fare_per_mile_by_borough(df: pd.DataFrame) -> dict:
     }
 
 
+def compute_story_insights(df: pd.DataFrame) -> dict:
+    """Compute plain-English Driver's Dilemma metrics from Gold tables."""
+    # 1. Manhattan hourly speed vs demand (0-23h) from full-dataset temporal_heatmap
+    heat = pd.read_parquet(GOLD_DIR / "temporal_heatmap.parquet")
+    mh = heat[heat["pickup_borough"] == "Manhattan"].copy()
+    mh["speed_weighted"] = mh["avg_speed_mph"] * mh["valid_trips"]
+    mh_hr = (
+        mh.groupby("pickup_hour", as_index=False)
+        .agg(valid_trips=("valid_trips", "sum"), speed_w=("speed_weighted", "sum"), avg_fare=("avg_metered_fare", "mean"))
+        .sort_values("pickup_hour")
+    )
+    mh_hr["avg_speed_mph"] = (mh_hr["speed_w"] / mh_hr["valid_trips"]).round(2)
+    hourly_speed_demand = [
+        {
+            "hour": int(r.pickup_hour),
+            "valid_trips": int(r.valid_trips),
+            "avg_speed_mph": float(r.avg_speed_mph),
+            "avg_metered_fare": round(float(r.avg_fare), 2),
+        }
+        for r in mh_hr.itertuples(index=False)
+    ]
+
+    # 2. Airport vs Street-Hail driver economics (from stratified sample)
+    is_airport = df["pickup_zone"].str.contains("Airport", na=False)
+    airport_vs_street = []
+    for label, mask in [("Airport Pickups (JFK / LGA)", is_airport), ("Street Hails (Non-Airport)", ~is_airport)]:
+        sub = df.loc[mask]
+        active_hours = float(sub["duration_min"].sum()) / 60.0
+        airport_vs_street.append(
+            {
+                "segment": label,
+                "sample_trips": int(len(sub)),
+                "avg_fare": round(float(sub["fare_amount"].mean()), 2),
+                "avg_total": round(float(sub["total_amount"].mean()), 2),
+                "avg_distance_mi": round(float(sub["trip_distance"].mean()), 2),
+                "avg_duration_min": round(float(sub["duration_min"].mean()), 2),
+                "avg_speed_mph": round(float(sub["avg_speed_mph"].mean()), 2),
+                "rev_per_active_hour": round(float(sub["total_amount"].sum()) / max(active_hours, 1e-6), 2),
+            }
+        )
+
+    # 3. Peak vs Off-Peak driver pay per active minute
+    peak_vs_offpeak_pay = []
+    for label, flag in [("Peak Rush Hour", True), ("Off-Peak Hours", False)]:
+        sub = df.loc[df["is_peak_window"] == flag]
+        active_mins = float(sub["duration_min"].sum())
+        peak_vs_offpeak_pay.append(
+            {
+                "window": label,
+                "sample_trips": int(len(sub)),
+                "avg_speed_mph": round(float(sub["avg_speed_mph"].mean()), 2),
+                "avg_duration_min": round(float(sub["duration_min"].mean()), 2),
+                "avg_total": round(float(sub["total_amount"].mean()), 2),
+                "rev_per_active_min": round(float(sub["total_amount"].sum()) / max(active_mins, 1e-6), 3),
+                "rev_per_active_hour": round(float(sub["total_amount"].sum()) / max(active_mins / 60.0, 1e-6), 2),
+            }
+        )
+
+    # 4. Payment-type & cash-tip blind spot
+    pay_labels = {
+        1: "Credit Card (tips recorded)",
+        2: "Cash (tips unrecorded: $0)",
+        0: "Flex / Unknown",
+        3: "No Charge",
+        4: "Dispute",
+    }
+    total_n = len(df)
+    payment_breakdown = []
+    for ptype, grp in df.groupby("payment_type"):
+        payment_breakdown.append(
+            {
+                "payment_type": int(ptype),
+                "label": pay_labels.get(int(ptype), f"Other ({ptype})"),
+                "sample_trips": int(len(grp)),
+                "share_pct": round(100.0 * len(grp) / total_n, 2),
+                "avg_recorded_tip": round(float(grp["tip_amount"].mean()), 2),
+                "avg_total": round(float(grp["total_amount"].mean()), 2),
+            }
+        )
+    payment_breakdown.sort(key=lambda x: x["sample_trips"], reverse=True)
+
+    return {
+        "manhattan_hourly_speed_demand": hourly_speed_demand,
+        "airport_vs_street": airport_vs_street,
+        "peak_vs_offpeak_pay": peak_vs_offpeak_pay,
+        "payment_breakdown": payment_breakdown,
+    }
+
+
 def run_statistical_analysis() -> None:
     sample_path = GOLD_DIR / "stratified_sample.parquet"
     if not sample_path.exists():
@@ -164,6 +253,7 @@ def run_statistical_analysis() -> None:
     corr_df = df[CORR_FEATURES].corr(method="pearson").round(4)
     tip_test = test_tip_rate_peak_vs_offpeak(df)
     borough_test = test_fare_per_mile_by_borough(df)
+    story = compute_story_insights(df)
 
     output = {
         "sample_rows": int(len(df)),
@@ -176,6 +266,7 @@ def run_statistical_analysis() -> None:
             "tip_rate_peak_vs_offpeak": tip_test,
             "fare_per_mile_by_borough": borough_test,
         },
+        "story_insights": story,
     }
 
     out_path = GOLD_DIR / "statistical_analysis.json"

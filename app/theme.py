@@ -332,6 +332,68 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
   color: var(--text-ink);
 }
 
+/* Editorial Chapter Lead & Driver Takeaway */
+.chapter-lead {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-rule);
+  border-top: 3px solid var(--accent-ochre);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.chapter-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ochre);
+  margin-bottom: 4px;
+}
+
+.chapter-q {
+  font-family: var(--font-serif) !important;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--text-ink);
+  margin: 0 0 6px 0;
+  line-height: 1.22;
+}
+
+.chapter-summary {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 78ch;
+  line-height: 1.5;
+}
+
+.takeaway-box {
+  background: #F4F1EA;
+  border: 1px solid var(--border-rule);
+  border-left: 3px solid var(--accent-ochre);
+  padding: 13px 16px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.takeaway-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-ochre);
+  margin-bottom: 4px;
+}
+
+.takeaway-body {
+  font-size: 0.88rem;
+  color: var(--text-ink);
+  margin: 0;
+  line-height: 1.48;
+}
+
 /* Paper frame around deck.gl map & echarts */
 [data-testid="stDeckGlJsonChart"] {
   border: 1px solid var(--border-rule);
@@ -349,9 +411,9 @@ def render_masthead(months_count: int, boroughs_count: int, window_opt: str) -> 
     html = (
         '<header class="ed-masthead">'
         '<div>'
-        '<h1 class="ed-title">New York Yellow Taxi Trips</h1>'
+        '<h1 class="ed-title">When and Where Should an NYC Taxi Driver Work?</h1>'
         '<p class="ed-deck">'
-        '19.6 million valid trips from January to June 2024, cleaned in Apache Spark and benchmarked against single-process Pandas.'
+        'Most drivers chase busy Manhattan rush-hour crowds, but 19.6 million trips from 2024 show traffic slows cabs to 8.5 mph and cuts pay per minute. Airports pay 23% more per hour.'
         '</p>'
         '</div>'
         '<div class="ed-meta" aria-live="polite">'
@@ -359,6 +421,27 @@ def render_masthead(months_count: int, boroughs_count: int, window_opt: str) -> 
         f'Window: <b>{window_opt}</b>'
         '</div>'
         '</header>'
+    )
+    st.markdown(html, unsafe_allow_html=True)
+
+
+def render_chapter_lead(step: str, question: str, summary: str) -> None:
+    html = (
+        '<div class="chapter-lead">'
+        f'<div class="chapter-kicker">{step}</div>'
+        f'<h2 class="chapter-q">{question}</h2>'
+        f'<p class="chapter-summary">{summary}</p>'
+        '</div>'
+    )
+    st.markdown(html, unsafe_allow_html=True)
+
+
+def render_takeaway(label: str, body: str) -> None:
+    html = (
+        '<div class="takeaway-box">'
+        f'<div class="takeaway-label">{label}</div>'
+        f'<p class="takeaway-body">{body}</p>'
+        '</div>'
     )
     st.markdown(html, unsafe_allow_html=True)
 
