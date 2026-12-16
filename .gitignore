@@ -13,6 +13,7 @@ venv/
 # Data layers (raw and silver are reproducible via scripts/download_data.py and Spark)
 data/raw/
 data/processed/
+submission/*.zip
 
 # Spark & Java artifacts
 spark-warehouse/
