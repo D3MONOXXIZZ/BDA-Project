@@ -10,9 +10,10 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data layers (raw and silver are reproducible via scripts/download_data.py and Spark)
+# Data layers (raw, silver, and full CSV exports are reproducible via scripts/)
 data/raw/
 data/processed/
+data/csv/
 submission/*.zip
 
 # Spark & Java artifacts
